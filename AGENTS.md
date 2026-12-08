@@ -35,8 +35,7 @@ This repo is a pi extension that gives pi's `bash` and `powershell` tool calls a
 Load check, which doesn't call a model. Don't use `pi --help` for this, because it doesn't report extension load errors. A load failure prints `Extension ... error` on stderr; no such line means it loaded. A trailing EPIPE trace from `pi` is harmless:
 
 ```bash
-{ printf '{"id":"1","type":"get_commands"}
-'; sleep 8; }   | pi --mode rpc --no-session -ne -ns -np --offline -e . 2>/tmp/rpc.err >/dev/null
+{ printf '{"id":"1","type":"get_commands"}\n'; sleep 8; } | timeout 60 pi --mode rpc --no-session -ne -ns -np --offline -e . 2>/tmp/rpc.err >/dev/null
 grep -i "extension.*error" /tmp/rpc.err || echo "OK: loaded"
 ```
 
