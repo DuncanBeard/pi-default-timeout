@@ -1,0 +1,46 @@
+{
+	"name": "@duncanbeard/pi-default-timeout",
+	"version": "1.0.0",
+	"description": "Gives pi's bash and powershell tool calls a default timeout when the model doesn't pass one.",
+	"type": "module",
+	"license": "MIT",
+	"author": "Duncan Beard",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/DuncanBeard/pi-default-timeout.git"
+	},
+	"homepage": "https://github.com/DuncanBeard/pi-default-timeout#readme",
+	"bugs": {
+		"url": "https://github.com/DuncanBeard/pi-default-timeout/issues"
+	},
+	"keywords": [
+		"pi-package",
+		"pi",
+		"pi-extension",
+		"bash",
+		"timeout"
+	],
+	"files": [
+		"extensions",
+		"README.md",
+		"CHANGELOG.md",
+		"LICENSE"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"test": "node --test test/"
+	},
+	"pi": {
+		"extensions": [
+			"./extensions/default-timeout.ts"
+		]
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": "*"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	}
+}
